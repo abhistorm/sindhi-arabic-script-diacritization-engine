@@ -1,0 +1,343 @@
+{
+  "data_note": "Fully synthetic generative grammar; NOT real Sindhi corpus data. See README 'Synthetic grammar' section.",
+  "config": {
+    "seed": 42,
+    "n_train": 6000,
+    "n_test_per_split": 1200,
+    "n_train_roots": 400,
+    "n_test_roots": 400,
+    "epochs": 10
+  },
+  "train_templates": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      2,
+      1
+    ]
+  ],
+  "held_out_templates": [
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      2
+    ]
+  ],
+  "dictionary_size": 4192,
+  "most_frequent_label": "NONE",
+  "perceptron_n_features": 530,
+  "training_history": [
+    {
+      "epoch": 1,
+      "word_mistakes": 399,
+      "online_char_accuracy": 0.9874876610730198
+    },
+    {
+      "epoch": 2,
+      "word_mistakes": 164,
+      "online_char_accuracy": 0.9955980044286743
+    },
+    {
+      "epoch": 3,
+      "word_mistakes": 141,
+      "online_char_accuracy": 0.9962382946935945
+    },
+    {
+      "epoch": 4,
+      "word_mistakes": 121,
+      "online_char_accuracy": 0.9967718699143612
+    },
+    {
+      "epoch": 5,
+      "word_mistakes": 128,
+      "online_char_accuracy": 0.9965851185870929
+    },
+    {
+      "epoch": 6,
+      "word_mistakes": 123,
+      "online_char_accuracy": 0.9966918336312461
+    },
+    {
+      "epoch": 7,
+      "word_mistakes": 123,
+      "online_char_accuracy": 0.9966918336312461
+    },
+    {
+      "epoch": 8,
+      "word_mistakes": 117,
+      "online_char_accuracy": 0.9968785849585146
+    },
+    {
+      "epoch": 9,
+      "word_mistakes": 119,
+      "online_char_accuracy": 0.9968252274364379
+    },
+    {
+      "epoch": 10,
+      "word_mistakes": 113,
+      "online_char_accuracy": 0.9969853000026678
+    }
+  ],
+  "splits": {
+    "seen": {
+      "structured_perceptron": {
+        "diacritic_accuracy": 0.9979916990226269,
+        "word_exact_match": 0.9875,
+        "macro_f1": 0.9972027135383396
+      },
+      "dictionary_baseline": {
+        "diacritic_accuracy": 0.841076449323872,
+        "word_exact_match": 0.5266666666666666,
+        "macro_f1": 0.7721049723919918
+      },
+      "most_frequent_baseline": {
+        "diacritic_accuracy": 0.35734368724059445,
+        "word_exact_match": 0.0,
+        "macro_f1": 0.08775563885052935
+      }
+    },
+    "unseen_root": {
+      "structured_perceptron": {
+        "diacritic_accuracy": 0.998931909212283,
+        "word_exact_match": 0.9933333333333333,
+        "macro_f1": 0.9984587764906118
+      },
+      "dictionary_baseline": {
+        "diacritic_accuracy": 0.6542056074766355,
+        "word_exact_match": 0.0016666666666666668,
+        "macro_f1": 0.42340333209980296
+      },
+      "most_frequent_baseline": {
+        "diacritic_accuracy": 0.3591455273698264,
+        "word_exact_match": 0.0,
+        "macro_f1": 0.08808120497707923
+      }
+    },
+    "unseen_template": {
+      "structured_perceptron": {
+        "diacritic_accuracy": 0.9027796249501263,
+        "word_exact_match": 0.55,
+        "macro_f1": 0.8253019782758924
+      },
+      "dictionary_baseline": {
+        "diacritic_accuracy": 0.6592631998936028,
+        "word_exact_match": 0.0016666666666666668,
+        "macro_f1": 0.43640132807406884
+      },
+      "most_frequent_baseline": {
+        "diacritic_accuracy": 0.36161723633461895,
+        "word_exact_match": 0.0,
+        "macro_f1": 0.08852640489678974
+      }
+    },
+    "unseen_combination": {
+      "structured_perceptron": {
+        "diacritic_accuracy": 0.894070619586942,
+        "word_exact_match": 0.5141666666666667,
+        "macro_f1": 0.8013727174879911
+      },
+      "dictionary_baseline": {
+        "diacritic_accuracy": 0.6423717521652231,
+        "word_exact_match": 0.0025,
+        "macro_f1": 0.40986124307124094
+      },
+      "most_frequent_baseline": {
+        "diacritic_accuracy": 0.36042638241172553,
+        "word_exact_match": 0.0,
+        "macro_f1": 0.08831211230819458
+      }
+    }
+  },
+  "ablations": {
+    "no_transitions": {
+      "seen": {
+        "diacritic_accuracy": 0.9979916990226269,
+        "word_exact_match": 0.9875,
+        "macro_f1": 0.9972027135383396
+      },
+      "unseen_root": {
+        "diacritic_accuracy": 0.9987983978638184,
+        "word_exact_match": 0.9925,
+        "macro_f1": 0.9981783425248659
+      },
+      "unseen_template": {
+        "diacritic_accuracy": 0.9135523340869797,
+        "word_exact_match": 0.5533333333333333,
+        "macro_f1": 0.8463571058029675
+      },
+      "unseen_combination": {
+        "diacritic_accuracy": 0.9056628914057295,
+        "word_exact_match": 0.5116666666666667,
+        "macro_f1": 0.8281966403239753
+      }
+    },
+    "exact_label_transitions": {
+      "seen": {
+        "diacritic_accuracy": 0.9979916990226269,
+        "word_exact_match": 0.9875,
+        "macro_f1": 0.9972027135383396
+      },
+      "unseen_root": {
+        "diacritic_accuracy": 0.998931909212283,
+        "word_exact_match": 0.9933333333333333,
+        "macro_f1": 0.9984587764906118
+      },
+      "unseen_template": {
+        "diacritic_accuracy": 0.8651416411756883,
+        "word_exact_match": 0.36666666666666664,
+        "macro_f1": 0.7758387010279857
+      },
+      "unseen_combination": {
+        "diacritic_accuracy": 0.8615589606928714,
+        "word_exact_match": 0.3525,
+        "macro_f1": 0.765560421299342
+      }
+    },
+    "local_features_only": {
+      "seen": {
+        "diacritic_accuracy": 0.81081804793145,
+        "word_exact_match": 0.27166666666666667,
+        "macro_f1": 0.6935690848283662
+      },
+      "unseen_root": {
+        "diacritic_accuracy": 0.8084112149532711,
+        "word_exact_match": 0.2833333333333333,
+        "macro_f1": 0.6926541133365937
+      },
+      "unseen_template": {
+        "diacritic_accuracy": 0.7098018353504455,
+        "word_exact_match": 0.07833333333333334,
+        "macro_f1": 0.5149467212265197
+      },
+      "unseen_combination": {
+        "diacritic_accuracy": 0.7089940039973351,
+        "word_exact_match": 0.06333333333333334,
+        "macro_f1": 0.5119008973049625
+      }
+    }
+  },
+  "unseen_combination_detail": {
+    "per_label": {
+      "NONE": {
+        "precision": 1.0,
+        "recall": 0.9992606284658041,
+        "f1": 0.9996301775147929,
+        "support": 2705
+      },
+      "FATHA": {
+        "precision": 0.2668024439918534,
+        "recall": 0.3104265402843602,
+        "f1": 0.2869660460021906,
+        "support": 422
+      },
+      "DAMMA": {
+        "precision": 0.9749403341288783,
+        "recall": 0.9128491620111732,
+        "f1": 0.9428736295441431,
+        "support": 895
+      },
+      "KASRA": {
+        "precision": 0.8213802435723951,
+        "recall": 0.6882086167800453,
+        "f1": 0.7489204194941395,
+        "support": 882
+      },
+      "SUKUN": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 1401
+      },
+      "SHADDA": {
+        "precision": 0.7884471117779445,
+        "recall": 0.8758333333333334,
+        "f1": 0.8298460323726806,
+        "support": 1200
+      }
+    },
+    "confusion_matrix": [
+      [
+        2703,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        131,
+        0,
+        91,
+        0,
+        200
+      ],
+      [
+        0,
+        3,
+        817,
+        41,
+        0,
+        34
+      ],
+      [
+        0,
+        210,
+        19,
+        607,
+        0,
+        46
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1401,
+        0
+      ],
+      [
+        0,
+        147,
+        2,
+        0,
+        0,
+        1051
+      ]
+    ],
+    "labels": [
+      "NONE",
+      "FATHA",
+      "DAMMA",
+      "KASRA",
+      "SUKUN",
+      "SHADDA"
+    ]
+  },
+  "runtime_seconds": 40.49
+}
